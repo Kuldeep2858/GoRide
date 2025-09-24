@@ -1,0 +1,812 @@
+ * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: Arial, sans-serif;
+      }
+    .navbar {
+        height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, white, #f8fff8);
+  padding: 10px 40px;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s ease;
+    }
+    .logo {
+        font-size: 24px;
+  font-weight: bold;
+  color: green;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+    }
+    .logo:hover {
+  transform: scale(1.05);
+}
+    .nav-links {
+        display: flex;
+        align-items:center;
+        gap: 40px;
+     }
+    .nav-links a {
+          text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  position: relative;
+  transition: color 0.2s ease, background 0.2s ease;
+    }
+    .nav-links a:hover {
+  background: rgba(0, 128, 0, 0.1);
+  color: green;
+}
+    .profile {
+        display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+    }
+    .profile:hover {
+  background: rgba(0, 128, 0, 0.1);
+}
+    #profile-name{
+      color: #121212;
+    }
+    .profile-icon {
+        background-color: green;
+  color: white;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+    }
+    .profile:hover {
+   
+    cursor: pointer;
+}
+.dark-toggle {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+body.dark {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+body.dark .navbar {
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #444;
+}
+
+body.dark .card,
+body.dark .profile-card,
+body.dark .ride-card,
+body.dark .mainDiv,
+body.dark .publishDiv,
+body.dark .allRidesDiv,
+body.dark .container {
+  background: #1e1e1e;
+  color: #f1f1f1;
+  box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+}
+
+body.dark .nav-links a {
+  color: #ccc;
+}
+
+body.dark .nav-links a.active {
+  color: #4caf50;
+  border-bottom: 3px solid #4caf50;
+}
+
+body.dark .profile-icon {
+  background: #4caf50;
+}
+
+   h1{
+    color: green;
+    margin-left: 200px;
+    font-size: 40px;
+    font-weight: bold;
+    font-family :'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   }
+   .loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid green;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+  .mainDiv {
+  width: 420px;
+  margin: 50px 200px;
+  padding: 25px;
+  background: linear-gradient(135deg, #ffffff, #f5fff5);
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  border-top: 5px solid green;
+  transition: transform 0.2s ease;
+  margin-top: 70px;
+}
+.mainDiv:hover {
+  transform: translateY(-3px);
+}
+
+.search-heading {
+  text-align: center;
+  color: green;
+  margin-bottom: 15px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.mainDiv .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainDiv label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.mainDiv input {
+  height: 45px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.mainDiv input:focus {
+  border-color: green;
+  box-shadow: 0 0 6px rgba(0,128,0,0.4);
+  outline: none;
+}
+
+.find-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.find-btn:hover {
+  background: darkgreen;
+  transform: scale(1.02);
+}
+
+   #FindRideBtn{
+    font-size: 15px;
+    margin-left: 10px;
+    margin-top: 20px;
+    width: 95%;
+    height: 40px;
+    border-radius: 5px;
+    background-color: green;
+    color: white            ;
+  }
+
+  .imageDiv {
+  height: auto;
+  width: 650px;
+  margin-left: 750px;
+  margin-top: -500px;
+  border-radius: 15px;
+  box-shadow: 2px 2px 5px grey;
+  padding: 30px;
+  background: linear-gradient(135deg, #e6ffe6, #ffffff);
+  text-align: center;
+}
+
+.welcome-box h1 {
+  font-size: 28px;
+  color: darkgreen;
+  margin-bottom: 10px;
+  margin-left: -0px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.welcome-box p {
+  font-size: 16px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.welcome-box button {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  font-weight: bold;
+}
+
+#quickFindBtn {
+  background-color: green;
+  color: white;
+}
+
+#quickPostBtn {
+  background-color: orange;
+  color: white;
+}
+
+.welcome-box button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+.welcome-img {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.welcome-img img {
+  width: 250px;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.welcome-img img:hover {
+  transform: scale(1.05);
+}
+
+
+
+   .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      margin-top: 100px;
+    }
+
+    .post-ride-card {
+  width: 450px;
+  margin: 50px auto;
+  background: linear-gradient(135deg, #f8fff8, #ffffff);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  border-top: 5px solid green;
+  transition: transform 0.2s ease;
+}
+.post-ride-card:hover {
+  transform: translateY(-3px);
+}
+
+.post-ride-card h2 {
+  text-align: center;
+  color: green;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: green;
+  box-shadow: 0 0 5px rgba(0,128,0,0.4);
+  outline: none;
+}
+
+.form-inline {
+  display: flex;
+  gap: 15px;
+}
+
+.publish-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.publish-btn:hover {
+  background: darkgreen;
+}
+
+
+    .profile-card {
+      /* display: flex;
+      align-items: center;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      border-top: 5px solid green; */
+       display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #e6ffe6, #ffffff);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+  border-top: 5px solid green;
+  transition: transform 0.2s ease;
+    }
+    .profile-card:hover {
+  transform: translateY(-3px);
+}
+
+    .avatar {
+      /* width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: green;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+      margin-right: 20px; */
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: green;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #fff;
+  margin-right: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+    .profile-info h2 {
+        margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: darkgreen;
+    }
+
+    .profile-info p {
+      margin: 5px 0 0;
+      color: #444;
+      font-size: 15px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+     }
+
+    .card {
+      /* flex: 1;
+      min-width: 200px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out;
+      border-top: 5px solid green; */
+       flex: 1;
+  min-width: 200px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-top: 4px solid green;
+    }
+    .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+  .card h3 {
+       color: green;
+      font-size: 16px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .logout {
+      background: #ffe6e6;
+      color: #b30000;
+      border-top: 5px solid red;
+    }
+    .logout h3 {
+  color: red;
+}
+
+    .allRidesDiv {
+      display: flex;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px grey;
+}
+
+#allRidesList{
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 30px;  
+  margin-top: 20px;
+}
+.ride-card {
+  /* flex: 1 1 300px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 10px ;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  max-width: 400px;
+  border-left: 4px solid green;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px; */
+   flex: 1 1 300px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  max-width: 400px;
+  border-left: 4px solid green;
+  position: relative;
+}
+.ride-card h3 {
+  margin-bottom: 8px;
+}
+.ride-card-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.ride-card button {
+  flex: 1;
+  margin: 0 5px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px;
+  cursor: pointer;
+}
+.ride-card button.deleteBtn {
+  background: red;
+}
+.ride-card button.editBtn {
+  background: orange;
+}
+.ride-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.driver-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.driver-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: green;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.seat-badge {
+  display: inline-block;
+  background: #e6ffe6;
+  color: green;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.price-tag {
+  font-size: 18px;
+  font-weight: bold;
+  color: darkgreen;
+  margin-top: 8px;
+}
+
+.bookBtn {
+  margin-top: 12px;
+  width: 100%;
+  height: 35px;
+  border: none;
+  background-color: green;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.bookBtn:hover {
+  background-color: darkgreen;
+}
+.myallRides{
+  display:flex;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 2px 2px 5px grey;
+  align-items: center;
+  justify-content: center;
+}
+.bookBtn{
+  width: 100%;
+  height: 30px;
+   border-top: 5px solid green;
+   border-radius: 10px;
+}
+.bookBtn:hover{
+  cursor: pointer;
+}
+ 
+#bookingForm {
+  display: none;
+  position: fixed;
+  background: #fff;
+  /* top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+   
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  width: 320px;
+  max-width: 90%;
+  z-index: 2000; */
+/* transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out; */
+margin-top: -400px;
+margin-left: 300px;
+  /* transform-origin: center center; */
+}
+
+ /* #bookingForm.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+} */
+
+ #bookingForm h3 {
+  margin-bottom: 15px;
+  color: green;
+  text-align: center;
+}
+
+ #bookingForm input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#bookingForm input:focus {
+  border-color: green;
+  box-shadow: 0 0 6px rgba(0,128,0,0.3);
+  outline: none;
+}
+
+ #bookingForm button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+#bookingForm button[type="submit"] {
+  background: green;
+  color: white;
+}
+
+#bookingForm button[type="submit"]:hover {
+  background: darkgreen;
+}
+
+/* #bookingForm #closeForm {
+  background: #eee;
+  color: #333;
+}
+
+#bookingForm #closeForm:hover {
+  background: #ddd;
+} */
+
+#findResults{
+  margin-top: 100px;
+  margin-left:50px;
+  }
+#srchHeading{
+  text-align: center;
+}
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #555;
+  font-size: 16px;
+}
+.empty-state img {
+  width: 180px;
+  margin-bottom: 15px;
+  opacity: 0.8;
+}
+#filters {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+  padding: 10px;
+  justify-content: center;
+}
+
+#filters select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#filters select:hover {
+  border-color: green;
+  box-shadow: 0 0 5px rgba(0,128,0,0.3);
+}
+
+#filters select:focus {
+  outline: none;
+  border-color: darkgreen;
+  box-shadow: 0 0 8px rgba(0,128,0,0.4);
+}
+
+#bookingForm2 {
+  display: none;
+  position: fixed;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  width: 320px;
+  max-width: 90%;
+  z-index: 2000;
+  transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;}
+
+ #bookingForm2.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+ #bookingForm2 h3 {
+  margin-bottom: 15px;
+  color: green;
+  text-align: center;
+}
+
+ #bookingForm2 input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#bookingForm2 input:focus {
+  border-color: green;
+  box-shadow: 0 0 6px rgba(0,128,0,0.3);
+  outline: none;
+}
+
+ #bookingForm2 button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s ease;
+}
+
+#bookingForm2 button[type="submit"] {
+  background: green;
+  color: white;
+}
+
+#bookingForm2 button[type="submit"]:hover {
+  background: darkgreen;
+}
+
+#bookingForm2 #closeForm2 {
+  background: #eee;
+  color: #333;
+}
+
+#bookingForm2 #closeForm2:hover {
+  background: #ddd;
+}
+
+.blur{
+   filter: blur(5px);
+  pointer-events: none;
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bla-Bla</title>
+ <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">GO Ride</div>
+
+        <div class="nav-links">
+            <a href="#" id="homeLink" style="border-bottom:4px solid green ;">Home</a>
+            <a href="#" id="findLink">Find Rides</a>
+            <a href="#" id="postLink">Post a Ride</a>
+            <a href="#">Notifications</a>
+        </div>
+        
+         <div class="profile">
+            <div class="profile-icon"></div>
+            <span id="profile-name">Aniket</span>
+        </div>
+    </nav>
+
+    <button id="darkModeToggle" class="dark-toggle">🌙</button>
+
+    <div id="loader" class="loader" style="display:none;"></div>
+
+  <div class="mainDiv">
+  <h2 class="search-heading">🔍 Find Your Ride</h2>
+  <form id="findForm"> 
+    <div class="form-group">
+      <label for="from">From</label>
+      <input type="text" name="from" id="from" placeholder="Enter departure location" required>
+    </div>
+
+    <div class="form-group">
+      <label for="to">To</label>
+      <input type="text" name="to" id="to" placeholder="Enter destination" required>
+    </div>
+
+    <div class="form-group">
+      <label for="date">Date</label>
+      <input type="date" name="date" id="date" required>
+    </div>
+
+    <button type="submit" id="FindRideBtn" class="find-btn">🚗 Search Rides</button>
+  </form>
+
+  <div id="bookingForm">
+  <h3>Book Seats</h3>
+  <form id="seatForm">
+    <input type="number" id="seatInput" name="seats" placeholder="Enter number of seats" required min="1">
+    <button type="submit">Book</button>
+    <button type="button" id="closeForm">Cancel</button>
+  </form>
+</div>
+</div>
+
+ 
+
+
+    <div class="imageDiv">
+      <div class="welcome-box" style="display: block;">
+    <h1>Welcome back 👋</h1>
+    <p>Ready to find or share a ride today?</p>
+    <button id="quickFindBtn">🚗 Find a Ride</button>
+    <button id="quickPostBtn">➕ Post a Ride</button>
+  </div>
+   <div class="welcome-img" style="display: block;">
+  <img src="https://img.freepik.com/free-vector/people-carpooling-concept-illustration_114360-9269.jpg" 
+       alt="Welcome Illustration">
+    </div>
+    <div id="findResults" style="margin-top:50px; display:none;">
+  <h2 id="srchHeading">Search Results</h2>
+  <div id="filters" style="display:flex; gap:15px; margin:10px 0;">
+    <select id="sortPrice">
+      <option value="">Sort by Price</option>
+      <option value="low">Low → High</option>
+      <option value="high">High → Low</option>
+    </select>
+
+    <select id="sortDate">
+      <option value="">Sort by Date</option>
+      <option value="asc">Earliest First</option>
+      <option value="desc">Latest First</option>
+    </select>
+
+    <select id="filterSeats">
+      <option value="">Min Seats</option>
+      <option value="1">1+</option>
+      <option value="2">2+</option>
+      <option value="3">3+</option>
+    </select>
+  </div>
+  <div id="findRidesList"></div>
+</div>
+</div>
+
+
+    <div class="container" style="display: none;">
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div div class="avatar"></div>
+      <div class="profile-info">
+        <h2 id="cardName">Username</h2>
+        <p id="cardEmail">UserEmail</p>
+      </div>
+     </div>
+
+     <div class="cards">
+      <div class="card" id="myBookings">
+        <h3>My Bookings</h3>
+        <p>View and manage your ride bookings</p>
+      </div>
+      <div class="card" id="myRides">
+        <h3>My Rides</h3>
+        <p>View and manage your offered rides</p>
+      </div>
+      <div class="card logout">
+        <h3>Logout</h3>
+        <p>Sign out of your account</p>
+      </div>
+    </div>
+    <div id="myallRides"></div>
+    <div class="myBookingsDiv"></div>
+  </div>
+
+
+
+<div class="publishDiv" style="display:none;">
+  <div class="post-ride-card">
+    <h2>🚗 Publish a Ride</h2>
+    <form id="publishForm">
+      <div class="form-group">
+        <label for="fromPublish">From</label>
+        <input type="text" id="fromPublish" placeholder="Enter starting location" required>
+      </div>
+
+      <div class="form-group">
+        <label for="toPublish">To</label>
+        <input type="text" id="toPublish" placeholder="Enter destination" required>
+      </div>
+
+      <div class="form-group">
+        <label for="datePublish">Date</label>
+        <input type="date" id="datePublish" required>
+      </div>
+
+      <div class="form-inline">
+        <div class="form-group">
+          <label for="seats">Seats</label>
+          <input type="number" id="seats" placeholder="Available seats" required>
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price (₹)</label>
+          <input type="number" id="price" placeholder="Enter fare" required>
+        </div>
+      </div>
+
+      <button type="button" id="publishBtn" class="publish-btn">✅ Publish Ride</button>
+    </form>
+  </div>
+</div>
+
+
+
+<div class="allRidesDiv" style="display:none; margin:20px; padding:10px; border-top: 5px solid green;">
+  <h2 style="text-align: center;">All Published Rides</h2>
+
+  <div id="bookingForm2" style="display: none;">
+  <h3>Book Seats</h3>
+  <form id="seatForm2">
+    <input type="number" id="seatInput2" name="seats" placeholder="Enter number of seats" required min="1">
+    <button type="submit">Book</button>
+    <button type="button" id="closeForm2">Cancel</button>
+  </form>
+</div>
+
+  <div id="allRidesList"></div>
+</div>
+
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
